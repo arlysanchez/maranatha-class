@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maranatha Class — Iglesia Universitaria Villa Unión</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1e2247;
+      --navy-dark: #141733;
+      --yellow: #f5c800;
+      --white: #ffffff;
+      --gray-light: #f4f5f8;
+      --gray-mid: #e2e4ec;
+      --gray-text: #6b7280;
+      --shadow: 0 4px 24px rgba(30, 34, 71, 0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-light);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .logo-text span {
+      color: var(--yellow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 5px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .nav-btn.active {
+      color: var(--yellow);
+      background: rgba(245, 200, 0, 0.1);
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 60px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 5vw, 54px);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero p {
+      opacity: 0.7;
+      font-weight: 300;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.visible {
+      display: block;
+    }
+
+    /* TAP 2: TABLAS PRO */
+    .table-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--navy);
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+
+    .tag-date {
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* TAP 3: GUIA */
+    .guide-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .step-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .step-num {
+      background: var(--navy);
+      color: var(--yellow);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .btn-link {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 10px;
+      transition: 0.3s;
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-link:hover {
+      background: var(--navy);
+      color: var(--yellow);
+    }
+
+    /* TAP 4: DISTRIBUCION (ESTILO CAPTURAS) */
+    .title-group {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-group::after {
+      content: '';
+      width: 50px;
+      height: 4px;
+      background: var(--yellow);
+      margin-top: 5px;
+    }
+
+    /* Tarjetas Oscuras (Infantil/Adultos) */
+    .dark-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .dark-item {
+      background: var(--navy-dark);
+      color: white;
+      padding: 20px 30px;
+      border-radius: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dark-item:hover {
+      transform: scale(1.01);
+      background: #1a1e45;
+    }
+
+    .dark-item .aula-code {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--yellow);
+      padding: 5px 15px;
+      border-radius: 15px;
+      font-family: 'Bebas Neue';
+      font-size: 18px;
+    }
+
+    .dark-item .ver-link {
+      color: var(--yellow);
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* Tarjetas Blancas (Facultades) */
+    .fac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .fac-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+    }
+
+    .fac-header {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .fac-icon {
+      background: var(--yellow);
+      color: var(--navy);
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue';
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .fac-info .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .fac-info .name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .fac-info .capellan {
+      font-size: 12px;
+      color: var(--gray-text);
+    }
+
+    .fac-class-item {
+      background: var(--gray-light);
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .fac-class-item:hover {
+      background: var(--gray-mid);
+    }
+
+    .fac-class-item span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .fac-class-item .aula-tag {
+      background: var(--navy);
+      color: var(--yellow);
+      padding: 2px 10px;
+      border-radius: 5px;
+      font-family: 'Bebas Neue';
+      font-size: 14px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 24px;
+      max-width: 450px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: white;
+      padding: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .modal-row {
+      margin-bottom: 15px;
+    }
+
+    .modal-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      font-weight: 700;
+    }
+
+    .modal-val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .fac-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" onclick="showPage('home')">
+        <div class="logo-text">MARANATHA <span>CLASS</span></div>
+      </a>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showPage('home')">1. ESTRUCTURA</button>
+        <button class="nav-btn" onclick="showPage('gestion')">2. GESTIÓN</button>
+        <button class="nav-btn" onclick="showPage('guia')">3. GUÍA</button>
+        <button class="nav-btn" onclick="showPage('aulas')">4. AULAS</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TAP 1: HOME -->
+  <div id="page-home" class="page visible">
+    <div class="hero">
+      <h1>ESTRUCTURA <span>ORGANIZACIONAL</span></h1>
+      <p>Planificación Escuela Sabática 2026-2 · Iglesia Universitaria Villa Unión</p>
+    </div>
+    <div class="section">
+      <div class="fac-card" style="margin-bottom: 30px;">
+        <h2 class="title-group">PROPÓSITO</h2>
+        <p>La filosofía y misión del departamento de Escuela Sabática se alcanzan gracias a los siguientes propósitos:
+        </p>
+        <ul style="margin: 15px 0 0 20px; color: var(--gray-text);">
+          <li>Promover el estudio sistemático y regular de la Biblia.</li>
+          <li>Promover la confraternización y el compañerismo entre los miembros.</li>
+          <li>Despertar la voluntad de dar testimonio y alcanzar a la comunidad.</li>
+        </ul>
+      </div>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <h2 class="title-group" style="align-items: center;">ESTRUCTURA FUNCIONAL</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px;">
+          <div
+            style="background: var(--navy); color: white; padding: 20px; border-radius: 12px; font-family: 'Bebas Neue'; font-size: 20px; min-width: 180px;">
+            DIRECTIVA E.S.</div>
+          <div style="align-self: center; font-size: 24px; color: var(--yellow);">➔</div>
+          <div
+            style="background: var(--navy); color: white; padding: 20px; border-radius: 12px; font-family: 'Bebas Neue'; font-size: 20px; min-width: 180px;">
+            CAPELLANES</div>
+          <div style="align-self: center; font-size: 24px; color: var(--yellow);">➔</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div
+              style="background: var(--yellow); color: var(--navy); padding: 15px; border-radius: 12px; font-family: 'Bebas Neue'; font-size: 18px; font-weight: bold;">
+              LÍDERES CLASS</div>
+            <div
+              style="background: var(--yellow); color: var(--navy); padding: 15px; border-radius: 12px; font-family: 'Bebas Neue'; font-size: 18px; font-weight: bold;">
+              CONSEJEROS CLASS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fac-card" style="background: var(--gray-mid); text-align: center; font-style: italic;">
+        <p style="font-size: 17px; color: var(--navy);">
+          "La escuela sabática es un importante ramo de la obra misionera, no sólo porque da a jóvenes y ancianos un
+          conocimiento de la Palabra de Dios, sino porque despierta en ellos el amor por sus sagradas verdades, y el
+          deseo de estudiarlas por sí mismos; y sobre todo les enseña a regular sus vidas por sus santas enseñanzas"
+        </p>
+        <p style="margin-top: 15px; font-weight: 700; font-style: normal;">— (Consejos sobre la Escuela Sabática, p. 10)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP 2: GESTIÓN -->
+  <div id="page-gestion" class="page">
+    <div class="hero">
+      <h1>GESTIÓN Y <span>ROLES</span></h1>
+      <p>Programa Sugerente y Responsabilidades por Fecha</p>
+    </div>
+    <div class="section">
+      <h2 class="title-group">PROGRAMA SUGERENTE</h2>
+      <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Actividad</th>
+            <th>Responsable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>7:30:00</td>
+            <td>7:35:00</td>
+            <td>Espacio de cantos</td>
+            <td>Ministerio de Música</td>
+          </tr>
+          <tr>
+            <td>7:35:00</td>
+            <td>7:38:00</td>
+            <td>Bienvenida</td>
+            <td>Directiva</td>
+          </tr>
+          <tr>
+            <td>7:38:00</td>
+            <td>7:41:00</td>
+            <td>Himno Inicial</td>
+            <td>Congregación</td>
+          </tr>
+          <tr>
+            <td>7:41:00</td>
+            <td>7:43:00</td>
+            <td>Oración Intercesora</td>
+            <td>Capellán de turno</td>
+          </tr>
+          <tr>
+            <td>7:43:00</td>
+            <td>7:48:00</td>
+            <td>Mensaje musical</td>
+            <td>Invitado</td>
+          </tr>
+          <tr>
+            <td>7:48:00</td>
+            <td>8:03:00</td>
+            <td>Capacitación Pedagógica</td>
+            <td>Director E.S.</td>
+          </tr>
+          <tr>
+            <td>8:03:00</td>
+            <td>8:23:00</td>
+            <td>Puntos principales de la lección</td>
+            <td>Maestro asignado</td>
+          </tr>
+          <tr>
+            <td>8:23:00</td>
+            <td>8:28:00</td>
+            <td>Anuncios</td>
+            <td>Secretaría</td>
+          </tr>
+          <tr>
+            <td>8:30:00</td>
+            <td>8:40:00</td>
+            <td>Compartir</td>
+            <td>Todos</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <h2 class="title-group">ROL DEL PROGRAMA</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Fecha</th>
+              <th>Escuela / Carrera</th>
+              <th>Consejero(a)</th>
+              <th>Líder de Clase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><span class="tag-date">15/08</span></td>
+              <td>Apertura</td>
+              <td>Directiva E.S.</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><span class="tag-date">22/08</span></td>
+              <td>Enfermería</td>
+              <td>Mtra. Rosa Tuesta</td>
+              <td>Est. Josué Franklin</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><span class="tag-date">29/08</span></td>
+              <td>Psicología</td>
+              <td>Henrry Sopla</td>
+              <td>Est. Margarita</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><span class="tag-date">05/09</span></td>
+              <td>Inglés</td>
+              <td>Fredy Chavez</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><span class="tag-date">12/09</span></td>
+              <td>Marketing</td>
+              <td>Kebby Rodriguez</td>
+              <td>Est. Raquel</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><span class="tag-date">19/09</span></td>
+              <td>Sistemas</td>
+              <td>Sergio Valladares</td>
+              <td>Est. Medalith Becerril</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><span class="tag-date">26/09</span></td>
+              <td>Ambiental</td>
+              <td>Mileni Hernandez</td>
+              <td>Est. Eli</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><span class="tag-date">03/10</span></td>
+              <td>Derecho</td>
+              <td>Fabiola Caycho</td>
+              <td>Est. Tatiana Rojas</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><span class="tag-date">10/10</span></td>
+              <td>Administración</td>
+              <td>Maribel Paredes</td>
+              <td>Est. Cristian Julca</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><span class="tag-date">17/10</span></td>
+              <td>Contabilidad</td>
+              <td>Avelino Villafuerte</td>
+              <td>Est. Martha</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><span class="tag-date">24/10</span></td>
+              <td>Civil</td>
+              <td>David Sumire</td>
+              <td>Est. Vilith Perez</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td><span class="tag-date">31/10</span></td>
+              <td>Educación</td>
+              <td>Ana Casildo</td>
+              <td>Keila Olortegui</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td><span class="tag-date">07/11</span></td>
+              <td>Enfermería</td>
+              <td>Mtra. Nira Cutipa</td>
+              <td>Est. Isai</td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td><span class="tag-date">14/11</span></td>
+              <td>Cierre</td>
+              <td>Directiva E.S.</td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="title-group">ROL DEL BREAK</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Escuela / Carrera</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>★</td>
+              <td><b>DIRECTIVA E.S. (INICIO)</b></td>
+              <td>15/08/2026</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>PSICOLOGÍA</td>
+              <td>22/08/2026</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>INGENIERÍA CIVIL</td>
+              <td>29/08/2026</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>CONTABILIDAD</td>
+              <td>05/09/2026</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>ARQUITECTURA</td>
+              <td>12/09/2026</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>INGENIERÍA AMBIENTAL</td>
+              <td>19/09/2026</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>ENFERMERÍA</td>
+              <td>26/09/2026</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>INGENIERÍA SISTEMAS</td>
+              <td>03/10/2026</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>EDUCACIÓN</td>
+              <td>10/10/2026</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>MARKETING</td>
+              <td>17/10/2026</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>DERECHO</td>
+              <td>24/10/2026</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>ADMINISTRACIÓN</td>
+              <td>31/10/2026</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>PSICOLOGÍA</td>
+              <td>07/11/2026</td>
+            </tr>
+            <tr>
+              <td>★</td>
+              <td><b>DIRECTIVA E.S. (CIERRE)</b></td>
+              <td>14/11/2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP 3: GUÍA -->
+  <div id="page-guia" class="page">
+    <div class="hero">
+      <h1>GUÍA DE <span>ASISTENCIA</span></h1>
+      <p>Sigue estos pasos para registrar tu participación en Mission App</p>
+    </div>
+    <div class="section">
+      <div class="guide-container">
+        <div>
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Acceso al Portal</h3>
+              <p>Ingresa al enlace oficial o escanea el código QR para entrar a la plataforma.</p>
+              <a href="https://villaunionadventista.org/" target="_blank" class="btn-link">ACCEDER A VILLA UNIÓN</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Selección de Opción</h3>
+              <p>Busca la sección <b>Maranatha Class</b>. Allí podrás registrar tu asistencia GPS y participar en el
+                concurso de estudio.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Registro de Datos</h3>
+              <p>Ingresa tu código universitario (9 dígitos) y marca los días que estudiaste tu lección.</p>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <div class="card" style="display: inline-block; padding: 40px;">
+            <h3 style="font-family: 'Bebas Neue'; margin-bottom: 20px;">MISSION APP QR</h3>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://villaunionadventista.org/"
+              alt="QR Code" style="border: 10px solid white; box-shadow: var(--shadow);">
+            <p style="margin-top: 15px; font-weight: 700; color: var(--gray-text);">ESCANEA PARA INGRESAR</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP 4: AULAS -->
+  <div id="page-aulas" class="page">
+    <div class="hero">
+      <h1>DISTRIBUCIÓN DE <span>AULAS</span></h1>
+      <p>Ubicación exacta y consejeros por facultad</p>
+    </div>
+    <div class="section">
+
+      <!-- INFANTIL -->
+      <h2 class="title-group">CLASES INFANTILES</h2>
+      <div class="dark-card-list">
+        <div class="dark-item" onclick="openModal('Bebés','C101','Erlita Infante','')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">C101</span>
+            <span style="font-size:18px; font-weight:600;">Bebés</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Principiantes A','C102','Jimena Saldaña','934269393')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">C102</span>
+            <span style="font-size:18px; font-weight:600;">Principiantes A</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Principiantes B','C103','Maria Yolita Guerrero','')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">C103</span>
+            <span style="font-size:18px; font-weight:600;">Principiantes B</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Infantes','C104','Jhany Chacón','')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">C104</span>
+            <span style="font-size:18px; font-weight:600;">Infantes</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Primarios','C201','Astrid Zapata','')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">C201</span>
+            <span style="font-size:18px; font-weight:600;">Primarios</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+      </div>
+
+      <!-- ADULTOS -->
+      <h2 class="title-group">CLASES DE ADULTOS</h2>
+      <div class="dark-card-list">
+        <div class="dark-item" onclick="openModal('Clase 1','Audit. de la Fé','Fernando del Aguila','947045404')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">AUDIT</span>
+            <span style="font-size:18px; font-weight:600;">Clase 1</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Clase 2','Audit. de la Fé','Javier Cullan','944694831')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">AUDIT</span>
+            <span style="font-size:18px; font-weight:600;">Clase 2</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Clase 3','Audit. de la Fé','Tito Flores','942695070')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">AUDIT</span>
+            <span style="font-size:18px; font-weight:600;">Clase 3</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Clase 4','Audit. de la Fé','Fernando Flores','')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">AUDIT</span>
+            <span style="font-size:18px; font-weight:600;">Clase 4</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+        <div class="dark-item" onclick="openModal('Clase 5','Audit. de la Fé','Eduardo Aguirre','')">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="aula-code">AUDIT</span>
+            <span style="font-size:18px; font-weight:600;">Clase 5</span>
+          </div>
+          <span class="ver-link">VER →</span>
+        </div>
+      </div>
+
+      <!-- FACULTADES -->
+      <h2 class="title-group">FACULTADES Y ESCUELAS</h2>
+      <div class="fac-grid">
+
+        <!-- FIA -->
+        <div class="fac-card">
+          <div class="fac-header">
+            <div class="fac-icon">FIA</div>
+            <div class="fac-info">
+              <div class="label">Facultad</div>
+              <div class="name">Ingeniería y Arquitectura</div>
+              <div class="capellan">Pr. Gerson Verde / Pr. Julio Conde</div>
+            </div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:var(--gray-text);text-transform:uppercase;letter-spacing:1.5px;margin:10px 0 4px;padding:0 2px;">Pr. Gerson Verde</div>
+          <div class="fac-class-item" onclick="openModal('Arquitectura','Taller 3-4','Arq. James Mendoza','950494659')">
+            <span>Arquitectura</span> <span class="aula-tag">T3-4</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Ing. Civil 1','D105','Dr. David Sumire','989249836')">
+            <span>Ing. Civil (Clase 1)</span> <span class="aula-tag">D105</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Ing. Civil 2','D104','Dr. Enrique Vega','')">
+            <span>Ing. Civil (Clase 2)</span> <span class="aula-tag">D104</span>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:var(--gray-text);text-transform:uppercase;letter-spacing:1.5px;margin:10px 0 4px;padding:0 2px;">Pr. Julio Conde</div>
+          <div class="fac-class-item" onclick="openModal('Ing. Ambiental 1','D102','Ing. Mileni Hernandez','954723401')">
+            <span>Ing. Ambiental (Clase 1)</span> <span class="aula-tag">D102</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Ing. Ambiental 3','D101','Dr. Moisés Diaz','')">
+            <span>Ing. Ambiental (Clase 2)</span> <span class="aula-tag">D101</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Ing. Sistemas','D103','Ing. Sergio Valladares','914664544')">
+            <span>Ing. Sistemas</span> <span class="aula-tag">D103</span>
+          </div>
+        </div>
+
+        <!-- FCS -->
+        <div class="fac-card">
+          <div class="fac-header">
+            <div class="fac-icon" style="background:var(--navy); color:var(--yellow);">FCS</div>
+            <div class="fac-info">
+              <div class="label">Facultad</div>
+              <div class="name">Ciencias de la Salud</div>
+              <div class="capellan">Pr. Leif Cordova / Pr. Soimer Diaz</div>
+            </div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:var(--gray-text);text-transform:uppercase;letter-spacing:1.5px;margin:10px 0 4px;padding:0 2px;">Pr. Leif Cordova</div>
+          <div class="fac-class-item" onclick="openModal('Enfermería 1','D202','Pr. Dan Saenz','961766722')">
+            <span>Enfermería (Clase 1)</span> <span class="aula-tag">D202</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Enfermería 2','D203','Mtra. Nira Cutipa','972254661')">
+            <span>Enfermería (Clase 2)</span> <span class="aula-tag">D203</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Enfermería 3','D204','Mtra. Rosa Tuesta','957744382')">
+            <span>Enfermería (Clase 3)</span> <span class="aula-tag">D204</span>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:var(--gray-text);text-transform:uppercase;letter-spacing:1.5px;margin:10px 0 4px;padding:0 2px;">Pr. Soimer Diaz</div>
+          <div class="fac-class-item" onclick="openModal('Psicología 1','D205','Psic. Frank Cunza','')">
+            <span>Psicología (Clase 1)</span> <span class="aula-tag">D205</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Psicología 2','D301','Pr. Andrés Tovar','919081200')">
+            <span>Psicología (Clase 2)</span> <span class="aula-tag">D301</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Psicología 3','D302','Psic. Ronal Silva','975886413')">
+            <span>Psicología (Clase 3)</span> <span class="aula-tag">D302</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Psicología 4','D303','Psic. Evelin Vargas','957343023')">
+            <span>Psicología (Clase 4)</span> <span class="aula-tag">D303</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Psicología 5','D402','Psic. Henry Sopla','')">
+            <span>Psicología (Clase 5)</span> <span class="aula-tag">D402</span>
+          </div>
+        </div>
+
+        <div class="fac-card">
+          <div class="fac-header">
+            <div class="fac-icon">FACIHED</div>
+            <div class="fac-info">
+              <div class="label">Facultad</div>
+              <div class="name">Educacion y Derecho</div>
+              <div class="capellan">Pr. Gerson Arias</div>
+            </div>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Educación','B104','Mtra. Ana Casildo','')">
+            <span>Educación</span> <span class="aula-tag">B104</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Derecho','A103','Mtra.Fabiola Caycho','')">
+            <span>Derecho</span> <span class="aula-tag">A103</span>
+          </div>
+        </div>
+
+        <!-- FACIHED -->
+        <div class="fac-card">
+          <div class="fac-header">
+            <div class="fac-icon" style="background:var(--navy); color:var(--yellow);">FCE</div>
+            <div class="fac-info">
+              <div class="label">Facultad</div>
+              <div class="name">ciencias Empresariales</div>
+              <div class="capellan">Pr. Eduin Diaz</div>
+            </div>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Contabilidad','D304','Dr. Avelino Villafuerte','968701977')">
+            <span>Contabilidad</span> <span class="aula-tag">D304</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Marketing','D305','Pr. Kebby Rodriguez','')">
+            <span>Marketing (MKT)</span> <span class="aula-tag">D305</span>
+          </div>
+          <div class="fac-class-item" onclick="openModal('Administración','D401','Dra. Maribel Pared','')">
+            <span>Administración</span> <span class="aula-tag">D401</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="m-title">Detalles</span>
+        <span style="cursor:pointer" onclick="closeModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-row">
+          <div class="modal-label">Ubicación / Aula</div>
+          <div class="modal-val" id="m-aula">-</div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-label">Consejero Responsable</div>
+          <div class="modal-val" id="m-consejero">-</div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-label">Contacto</div>
+          <div class="modal-val" id="m-phone">-</div>
+        </div>
+        <button onclick="closeModal()"
+          style="width:100%; padding:15px; background:var(--navy); color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer; margin-top:10px;">CERRAR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('visible');
+      event.currentTarget.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function openModal(titulo, aula, consejero, phone) {
+      document.getElementById('m-title').innerText = titulo;
+      document.getElementById('m-aula').innerText = aula;
+      document.getElementById('m-consejero').innerText = consejero;
+      document.getElementById('m-phone').innerText = phone ? '📞 ' + phone : 'No disponible';
+      document.getElementById('modal-overlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').style.display = 'none';
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === 'modal-overlay') closeModal();
+    }
+  </script>
+
+</body>
+
+</html>
